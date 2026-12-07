@@ -4,7 +4,7 @@ author: "Your Name"
 format: html
 ---
 
-## Header 1
+## Header 1.
 
 ```{r}
 #| label: setup
