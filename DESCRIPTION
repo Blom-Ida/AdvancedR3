@@ -9,4 +9,5 @@ Imports:
     fs,
     here
 Suggests: 
+    styler,
     usethis
