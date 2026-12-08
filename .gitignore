@@ -9,3 +9,4 @@
 .quarto
 *.html
 *_files
+_targets/meta/meta
