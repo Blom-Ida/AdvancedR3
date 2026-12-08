@@ -5,7 +5,7 @@
 
 # Load packages required to define the pipeline:
 library(targets)
-# library(tarchetypes) # Load other packages as needed.
+library(tarchetypes)
 
 # Set target options:
 tar_option_set(
@@ -51,14 +51,19 @@ tar_source()
 # Replace the target list below with your own:
 list(
   tar_target(
-    name = data_file ,
+    name = data_file,
     command = "data/cv-risk.csv",
     format = "file"
-      ),
-tar_target(
-  name = cv_risk,
-  command = readr::read_csv(data_file, show_col_types = FALSE)
+  ),
+  tar_target(
+    name = cv_risk,
+    command = readr::read_csv(data_file, show_col_types = FALSE)
+  ),
+  tar_render(
+    name = report,
+    path = "docs/report.Rmd"
   )
 )
 
-
+# Add helper-package to dependencies for adding the .qmd program file
+# console: use_package("tarchetypes")

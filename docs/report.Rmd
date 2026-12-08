@@ -1,7 +1,7 @@
 ---
 title: "Draft Quarto document"
 author: "Your Name"
-format: html
+output: html_document
 ---
 
 ## Header 1
@@ -10,7 +10,9 @@ format: html
 #| label: setup
 #| include: false
 
-library(tidyverse)
+library("targets")
+tar_config_set(store = here::here("_targets")) 
+cv_risk <-tar_read(cv_risk)
 ```
 
 Can write normal text here.
