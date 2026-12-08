@@ -8,3 +8,5 @@ BugReports: https://github.com/Blom-Ida/AdvancedR3/issues
 Imports: 
     fs,
     here
+Suggests: 
+    usethis
