@@ -4,7 +4,7 @@ author: "Your Name"
 format: html
 ---
 
-## Header 1.
+## Header 1
 
 ```{r}
 #| label: setup
@@ -13,8 +13,44 @@ format: html
 library(tidyverse)
 ```
 
-Can write normal text here..
+## *Create a new project* ##
+File -> New Project -> New Directory”, scroll down to “Scientific Analysis Project using prodigenr
+
+Only use "here" to load files when within a project 
+
+________________________________________________________________________________
+
+## *Dependencies* ##
+Add package to descriptions file 
+Make sure you have a DESCRIPTION file (only if you use prodigenr) - you can make this with the usethis package 
+Edit - Find in files search :: to find all used packages 
+In console: usethis::use_package("packagename")
+
+#Make sure "usethis" is loaded everytime we use R 
+We’ll add a setting so we don’t have to type usethis:: before each function.
+Run the usethis::use_usethis() function to open your own (user) .Rprofile:
+Then, copy and paste the code below into your .Rprofile, at the bottom of the file.
+
+if (interactive()) {
+  suppressMessages(require(usethis))
+}
+
+Restart R 
+
+What this code does is that when you start an interactive R session (like when you open RStudio), it will automatically load the usethis package without you having to type library(usethis)
+Add usethis as a workflow dependency.
+
+use_package("usethis", "suggests")
+Also add
+use_package("styler", "suggests")
+
+When you return to your R proejct: run pak::pak() to install all types of dependencies
+________________________________________________________________________________
+
+## *Setting up automatic analysis pipelines* ##
+
+
 
 ```{r}
-# Code chunk
+
 ```
