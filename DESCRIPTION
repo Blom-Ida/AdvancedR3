@@ -13,3 +13,5 @@ Imports:
 Suggests: 
     styler,
     usethis
+Depends: 
+    tidyverse

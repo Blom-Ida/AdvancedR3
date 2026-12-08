@@ -11,6 +11,9 @@ format: html
 #| include: false
 
 library(tidyverse)
+library(targets)
+tar_config_set(store = here::here("_targets")) # tell targets where we are?
+cv_risk <- tar_read(cv_risk)
 ```
 
 ## *Create a new project* ##
@@ -47,10 +50,24 @@ use_package("styler", "suggests")
 When you return to your R proejct: run pak::pak() to install all types of dependencies
 ________________________________________________________________________________
 
-## *Setting up automatic analysis pipelines* ##
+## *Setting up automatic analysis pipelines with targets* ##
+________________________________________________________________________________
 
+## *Using the pipeline to build research output* ##
+Add Tidyverse to dependencies: use_package("tidyverse","depends")
+Add things in the header 
 
+## Making a table
 
 ```{r}
+#Have a look at the data
+cv_risk
 
+# mean & SD
+cv_risk |> 
+  select(where(is.numeric)) |> 
+  pivot_longer(everything()) |> 
+  group_by(name) |> 
+  summarise(across(value, list(mean = mean, sd = sd)))
+  
 ```
