@@ -82,4 +82,14 @@ transformed_data <- subsetted_data |>
   mutate(
     across(where(is.numeric), \(x) as.vector(scale(x))) # select numeric columns, scale , make it a vector
   )
+
+fitted_model <- glm(
+  formula = model,
+  data = transformed_data,
+  family = binomial(link = logit)
+)
+
+fitted_model |>
+  broom::tidy(exponentiate = TRUE) |>
+  mutate(model = deparse(model, width.cutoff = 200), .before = everything())
 ```
