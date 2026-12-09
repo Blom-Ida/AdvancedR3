@@ -59,10 +59,20 @@ Add Tidyverse to dependencies: use_package("tidyverse","depends")
 Add things in the header 
 
 ## Making a table
-
 ```{r}
 #Have a look at the data
 cv_risk
-
 create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```
+
+## Plot of counts 
+```{r}
+cv_risk |>
+  select(where(is.logical)) |> #is.logical = TRUE or FALSE 
+  pivot_longer(everything()) |> 
+  ggplot(aes(x = value)) + #aesthetics = how to present the data 
+  geom_bar() +
+  facet_wrap(vars(name))
+
+```
+
