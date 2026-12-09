@@ -27,3 +27,9 @@ tar_read(table_descriptive_stats) |>
 ```{r}
 tar_read(plot_counts)
 ```
+
+## Results: 
+```{r}
+tar_read(model_results)
+```
+
