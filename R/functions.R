@@ -27,16 +27,26 @@ create_table_descriptive_stats <- function(data) {
 }
 
 
-#' Title: create_plot_counts
-#'
-#' @param CV_risk data set
-#'
-#' @returns: A plot object
 create_plot_counts <- function(data) {
   data |>
-    dplyr::select(tidyselect::where(is.logical)) |> #is.logical = TRUE or FALSE
+    dplyr::select(tidyselect::where(is.logical)) |>
     tidyr::pivot_longer(tidyselect::everything()) |>
-    ggplot2::ggplot(ggplot2::aes(x = value)) + #aesthetics = how to present the data
+    dplyr::mutate(
+      name = snakecase::to_sentence_case(name)
+    ) |>
+    ggplot2::ggplot(ggplot2::aes(x = value, fill = value)) +
     ggplot2::geom_bar() +
-    ggplot2::facet_wrap(ggplot2::vars(name))
+    ggplot2::facet_wrap(ggplot2::vars(name)) +
+    ggplot2::scale_fill_manual(
+      values = c(
+        "FALSE" = "lightblue",
+        "TRUE" = "lightgreen"
+      )
+    ) +
+    ggplot2::theme_minimal() +
+    ggplot2::theme(legend.position = "none") +
+    ggplot2::labs(
+      x = "Binary value",
+      y = "Count"
+    )
 }

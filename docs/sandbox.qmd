@@ -60,19 +60,26 @@ Add things in the header
 
 ## Making a table
 ```{r}
-#Have a look at the data
+# Have a look at the data
 cv_risk
 create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```
 
 ## Plot of counts 
 ```{r}
-cv_risk |>
-  select(where(is.logical)) |> #is.logical = TRUE or FALSE 
-  pivot_longer(everything()) |> 
-  ggplot(aes(x = value)) + #aesthetics = how to present the data 
-  geom_bar() +
-  facet_wrap(vars(name))
-
+create_plot_counts(targets::tar_read(cv_risk))
 ```
 
+## Building up one model
+```{r}
+model <- outcome_death ~ score2_10y
+data <- cv_risk
+
+subsetted_data <- data |> dplyr::select(all.vars(model)) # assign varibales
+
+# find Z-score of numeric colums
+transformed_data <- subsetted_data |>
+  mutate(
+    across(where(is.numeric), \(x) as.vector(scale(x))) # select numeric columns, scale , make it a vector
+  )
+```
