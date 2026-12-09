@@ -14,6 +14,7 @@ library(tidyverse)
 library(targets)
 tar_config_set(store = here::here("_targets")) # tell targets where we are?
 cv_risk <- tar_read(cv_risk)
+source(here::here("R/functions.R"))
 ```
 
 ## *Create a new project* ##
@@ -63,11 +64,5 @@ Add things in the header
 #Have a look at the data
 cv_risk
 
-# mean & SD
-cv_risk |> 
-  select(where(is.numeric)) |> 
-  pivot_longer(everything()) |> 
-  group_by(name) |> 
-  summarise(across(value, list(mean = mean, sd = sd)))
-  
+create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```

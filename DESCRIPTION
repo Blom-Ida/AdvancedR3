@@ -6,12 +6,17 @@ Encoding: UTF-8
 URL: https://github.com/Blom-Ida/AdvancedR3
 BugReports: https://github.com/Blom-Ida/AdvancedR3/issues
 Imports: 
+    workflow dependencies 
+    dplyr,
     fs,
     here,
     tarchetypes,
-    targets
-Suggests: 
+    targets,
+    tidyr,
+    tidyselect,
+    knitr
+Suggests: utility dependencies 
     styler,
     usethis
-Depends: 
+Depends: meta package 
     tidyverse

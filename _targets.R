@@ -46,7 +46,9 @@ tar_option_set(
 
 # Run the R scripts in the R/ folder with your custom functions:
 tar_source()
-# tar_source("other_functions.R") # Source other scripts as needed.
+# runs by default from the R folder - if you want to lead something else then define it here
+# Therefore only include functions in the R folder
+
 
 # Replace the target list below with your own:
 list(
@@ -62,6 +64,10 @@ list(
   tar_render(
     name = report,
     path = "docs/report.Rmd"
+  ),
+  tar_target(
+    name = table_descriptive_stats,
+    command = create_table_descriptive_stats(cv_risk)
   )
 )
 
