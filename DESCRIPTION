@@ -16,7 +16,8 @@ Imports:
     tidyselect,
     knitr,
     ggplot2,
-    broom
+    broom,
+    purrr
 Suggests: utility dependencies 
     styler,
     usethis
