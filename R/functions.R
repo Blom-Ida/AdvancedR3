@@ -25,3 +25,18 @@ create_table_descriptive_stats <- function(data) {
     # the table.
     dplyr::select(Variable = name, `Mean SD` = MeanSD)
 }
+
+
+#' Title: create_plot_counts
+#'
+#' @param CV_risk data set
+#'
+#' @returns: A plot object
+create_plot_counts <- function(data) {
+  data |>
+    dplyr::select(tidyselect::where(is.logical)) |> #is.logical = TRUE or FALSE
+    tidyr::pivot_longer(tidyselect::everything()) |>
+    ggplot2::ggplot(ggplot2::aes(x = value)) + #aesthetics = how to present the data
+    ggplot2::geom_bar() +
+    ggplot2::facet_wrap(ggplot2::vars(name))
+}

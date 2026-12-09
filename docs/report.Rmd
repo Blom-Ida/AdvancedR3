@@ -16,11 +16,14 @@ cv_risk <- tar_read(cv_risk)
 ```
 
 ## Results: Basic stats table 
-
-```{r}
-#| label: tbl-basic-stats
-#| tbl_cap: "Basic descriptive statistics"
-
+```{r tbl-basic-stats}
 tar_read(table_descriptive_stats) |>
-  knitr::kable()
+  knitr::kable(
+    caption = "Basic descriptive statistics"
+  )
+```
+
+## Results: Counts of binary variables 
+```{r}
+tar_read(plot_counts)
 ```
