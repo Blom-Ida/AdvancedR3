@@ -84,7 +84,13 @@ fit_model <- function(data, model) {
 fit_all_models <- function(data) {
   list(
     outcome_death ~ score2_10y,
-    outcome_death ~ ascvd_pce_10y
+    outcome_death ~ ascvd_pce_10y,
+    outcome_any_cv_event ~ score2_10y,
+    outcome_any_cv_event ~ ascvd_pce_10y,
+    outcome_death ~ score2_10y + age + gender + smoking + alcohol_use,
+    outcome_death ~ ascvd_pce_10y + age + gender + smoking + alcohol_use,
+    outcome_any_cv_event ~ score2_10y + age + gender + smoking + alcohol_use,
+    outcome_any_cv_event ~ ascvd_pce_10y + age + gender + smoking + alcohol_use
   ) |>
     purrr::map(\(model) fit_model(data, model = model)) |>
     purrr::list_rbind()
