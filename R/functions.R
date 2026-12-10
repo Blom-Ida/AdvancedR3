@@ -93,5 +93,10 @@ fit_all_models <- function(data) {
     outcome_any_cv_event ~ ascvd_pce_10y + age + gender + smoking + alcohol_use
   ) |>
     purrr::map(\(model) fit_model(data, model = model)) |>
-    purrr::list_rbind()
+    purrr::list_rbind() |>
+    dplyr::mutate( # make a new column
+      outcome = stringr::word(model, 1), # extract first word (the outcome) of the model
+      predictor = stringr::word(model, 3), # extract third word of the model (here we only want the first predictor - predictor of intrest)
+      .before = tidyselect::everything() # place the new column before everything
+    )
 }

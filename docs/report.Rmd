@@ -29,7 +29,9 @@ tar_read(plot_counts)
 ```
 
 ## Results: 
-```{r}
-tar_read(model_results)
+```{r tbl-model-stats}
+tar_read(model_results) |>
+  knitr::kable(
+    caption = "Results of the logistical regression"
+  )
 ```
-
