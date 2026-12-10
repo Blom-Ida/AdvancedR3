@@ -73,11 +73,17 @@ list(
     name = plot_counts,
     command = create_plot_counts(cv_risk)
   ),
-  list(
     tar_target(
       name = model_results,
       command = fit_all_models(cv_risk)
-    )
+  ),
+  tar_target(
+    name = tidy_model_results,
+    command =  create_model_results_table(fit_all_models(cv_risk))
+  ),
+    tar_target(
+      name = plot_model_results,
+      command = create_plot_model_results(model_results)
   )
 )
 

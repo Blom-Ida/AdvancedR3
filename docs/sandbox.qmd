@@ -143,4 +143,31 @@ tar_read(model_results) |>
   ggplot2::geom_pointrange(position = ggplot2::position_dodge(0.2)) +
   ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
   ggplot2::facet_grid(cols = ggplot2::vars(outcome))
+
+# make it into a function
+
+#' Title: Figure of model results 
+#'
+#' @param results 
+#'
+#' @returns: Figure of model results 
+create_plot_model_results <- function(results) {
+  tar_read(model_results) |>
+  dplyr::filter(stringr::str_detect(predictor, term)) |> # like in the table
+  dplyr::mutate(model = dplyr::case_when(stringr::str_count(model, "\\W+") > 3 ~ "Adjusted", .default = "Undajusted")) |>
+  ggplot2::ggplot(ggplot2::aes(
+    y = predictor,
+    x = estimate,
+    xmin = estimate - std.error,
+    xmax = estimate + std.error,
+    color = model
+  )) +
+  ggplot2::geom_pointrange(position = ggplot2::position_dodge(0.2)) +
+  ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+  ggplot2::facet_grid(cols = ggplot2::vars(outcome))
+    
+}
+
+# Test it with:
+create_plot_model_results(targets::tar_read(model_results))
 ```

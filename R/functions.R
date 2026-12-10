@@ -101,8 +101,38 @@ fit_all_models <- function(data) {
     )
 }
 
-#  ) |>
-#dplyr::filter(stringr::str_detect(predictor, term)) |> # keep only when predictor name is in term
-#  dplyr::select(-term, -statistic, -p.value) |>
-#  dplyr::mutate(dplyr::across(tidyselect::where(is.numeric), \(x) round(x, digits = 2))) |>
-#  dplyr::mutate(estimate_se = glue::glue("{estimate} ({std.error})"))
+# for another function to tidy up the results
+#' Title: create_model_results_table
+#'
+#' @param model_results  in a tidy rable
+#'
+#' @returns model_results  in a tidy rable
+ create_model_results_table <- function(model_results) {
+  model_results |>
+  dplyr::filter(stringr::str_detect(predictor, term)) |> # keep only when predictor name is in term
+  dplyr::select(-term, -statistic, -p.value) |>
+  dplyr::mutate(dplyr::across(tidyselect::where(is.numeric), \(x) round(x, digits = 2))) |>
+  dplyr::mutate(estimate_se = glue::glue("{estimate} ({std.error})"))
+ }
+
+
+#' Title: Figure of model results
+#'
+#' @param results
+#'
+#' @returns: Figure of model results
+create_plot_model_results <- function(results) {
+  results |>
+    dplyr::filter(stringr::str_detect(predictor, term)) |> # like in the table
+    dplyr::mutate(model = dplyr::case_when(stringr::str_count(model, "\\W+") > 3 ~ "Adjusted", .default = "Undajusted")) |>
+    ggplot2::ggplot(ggplot2::aes(
+      y = predictor,
+      x = estimate,
+      xmin = estimate - std.error,
+      xmax = estimate + std.error,
+      color = model
+    )) +
+    ggplot2::geom_pointrange(position = ggplot2::position_dodge(0.2)) +
+    ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+    ggplot2::facet_grid(cols = ggplot2::vars(outcome))
+}
