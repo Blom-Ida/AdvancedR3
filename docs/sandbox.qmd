@@ -72,7 +72,7 @@ create_plot_counts(targets::tar_read(cv_risk))
 
 ## Building up one model
 ```{r}
-fit_model(cv_risk,outcome_death ~ score2_10y)
+fit_model(cv_risk, outcome_death ~ score2_10y)
 ```
 
 
@@ -82,8 +82,8 @@ data <- tar_read(cv_risk)
 list(
   outcome_death ~ score2_10y,
   outcome_death ~ ascvd_pce_10y
-) |> 
-  purrr::map(\(model) fit_model(data,model)) |>  # Loop over each model and run fit_model
+) |>
+  purrr::map(\(model) fit_model(data, model)) |> # Loop over each model and run fit_model
   list_rbind()
 
 #' Fit all models to a given data frame.
@@ -100,4 +100,47 @@ fit_all_models <- function(data) {
     purrr::map(\(model) fit_model(data, model = model)) |>
     purrr::list_rbind()
 }
+```
+
+
+## Extracting info from formula
+
+```{r}
+tar_read(model_results) |>
+  mutate( # make a new column
+    outcome = stringr::word(model, 1), # extract first word (the outcome) of the model
+    predictor = stringr::word(model, 3), # extract third word of the model (here we only want the first predictor)
+    .before = tidyselect::everything() # place the new column before everything
+  )
+```
+
+
+## Tidy uo the table - not finished 
+```{r}
+tar_read(model_results) |>
+  dplyr::filter(str_detect(predictor, term)) |> # keep only when predictor name is in term
+  dplyr::select(-term, -statistic, -p.value) |>
+  dplyr::mutate(dplyr::across(tidyselect::where(is.numeric), \(x) round(x, digits = 2))) |>
+  mutate(estimate_se = glue::glue("{estimate} ({std.error})"))
+```
+
+
+### Figure of model results 
+
+```{r}
+# model_results <-
+
+tar_read(model_results) |>
+  dplyr::filter(stringr::str_detect(predictor, term)) |> # like in the table
+  dplyr::mutate(model = dplyr::case_when(stringr::str_count(model, "\\W+") > 3 ~ "Adjusted", .default = "Undajusted")) |>
+  ggplot2::ggplot(ggplot2::aes(
+    y = predictor,
+    x = estimate,
+    xmin = estimate - std.error,
+    xmax = estimate + std.error,
+    color = model
+  )) +
+  ggplot2::geom_pointrange(position = ggplot2::position_dodge(0.2)) +
+  ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+  ggplot2::facet_grid(cols = ggplot2::vars(outcome))
 ```

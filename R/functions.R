@@ -17,7 +17,7 @@ create_table_descriptive_stats <- function(data) {
     # Round all number columns to one digit.
     dplyr::mutate(dplyr::across(
       tidyselect::where(is.numeric),
-      \(x) round(x, digits = 1)
+      \(x) round(x, digits = 2)
     )) |>
     # Join the mean and SD columns into one so it looks like, e.g. `2.3 (0.2)`.
     dplyr::mutate(MeanSD = glue::glue("{value_mean} ({value_sd})")) |>
@@ -100,3 +100,9 @@ fit_all_models <- function(data) {
       .before = tidyselect::everything() # place the new column before everything
     )
 }
+
+#  ) |>
+#dplyr::filter(stringr::str_detect(predictor, term)) |> # keep only when predictor name is in term
+#  dplyr::select(-term, -statistic, -p.value) |>
+#  dplyr::mutate(dplyr::across(tidyselect::where(is.numeric), \(x) round(x, digits = 2))) |>
+#  dplyr::mutate(estimate_se = glue::glue("{estimate} ({std.error})"))
